@@ -1,0 +1,4 @@
+fastmcp
+cython
+setuptools
+wheel

@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build *)",
+      "Bash(mkdir -p \"d:/Desktop/editmatch_repro\" && echo created)",
+      "Bash(dotnet run *)",
+      "Bash(dotnet --version)",
+      "Bash(dotnet new *)",
+      "Bash(dotnet add *)",
+      "Bash(dotnet sln *)",
+      "Bash(dotnet test *)",
+      "WebSearch",
+      "WebFetch(domain:csharp.sdk.modelcontextprotocol.io)",
+      "Bash(gh api *)",
+      "Bash(grep -nA30 -iE \"Program.cs|McpServerTool|CreateApplicationBuilder|StdioClientTransport|CreateAsync|ListToolsAsync|CallToolAsync\")",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(rm -f Services/McpService.cs OllamaModelCreator.Core/OllamaToolBridge.cs OllamaModelCreator.Tests/OllamaToolBridgeTests.cs)",
+      "Bash(dotnet remove *)",
+      "PowerShell(dotnet build \"d:\\\\Desktop\\\\CreateOllama\\\\OllamaModelCreator.csproj\" -c Debug --nologo -v q 2>&1)",
+      "PowerShell(Get-Process -Name \"OllamaModelCreator\",\"dotnet\" -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, @{N=\"Mem\\(MB\\)\";E={[math]::Round\\($_.WorkingSet64/1MB\\)}}, StartTime | Sort-Object StartTime)",
+      "PowerShell(Stop-Process -Name \"OllamaModelCreator\" -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(ollama rm qwen2.5:0.5b 2>&1)"
+    ],
+    "additionalDirectories": [
+      "d:\\Desktop"
+    ]
+  }
+}

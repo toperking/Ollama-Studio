@@ -1,0 +1,98 @@
+<Window x:Class="SplashScreenWindows.SplashScreenCur"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Topmost="True" WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="False" Background="Transparent"
+        Title="Loading" Height="300" Width="560">
+    <Border Background="#080E1B" CornerRadius="8"
+            BorderBrush="#1E3A5F" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect Color="#0EA5E9" BlurRadius="40" ShadowDepth="0" Opacity="0.4"/>
+        </Border.Effect>
+        <Grid>
+            <!-- Accent top bar -->
+            <Border VerticalAlignment="Top" Height="3" CornerRadius="8,8,0,0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#0EA5E9" Offset="0"/>
+                        <GradientStop Color="#22D3EE" Offset="0.5"/>
+                        <GradientStop Color="#0EA5E9" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+
+            <!-- Center content -->
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,-20,0,0">
+                <!-- Icon / logo symbol -->
+                <Border Width="60" Height="60" CornerRadius="30" HorizontalAlignment="Center"
+                        BorderBrush="#0EA5E9" BorderThickness="1.5" Margin="0,0,0,16">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#22D3EE" BlurRadius="16" ShadowDepth="0" Opacity="0.7"/>
+                    </Border.Effect>
+                    <Border.Background>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#0D2A45" Offset="0"/>
+                            <GradientStop Color="#071020" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="AI" FontFamily="Consolas" FontSize="22" FontWeight="Bold"
+                               Foreground="#22D3EE" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <TextBlock Text="OLLAMA" FontFamily="Consolas" FontSize="36" FontWeight="Bold"
+                           HorizontalAlignment="Center">
+                    <TextBlock.Foreground>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#22D3EE" Offset="0"/>
+                            <GradientStop Color="#7DD3FC" Offset="1"/>
+                        </LinearGradientBrush>
+                    </TextBlock.Foreground>
+                </TextBlock>
+
+                <TextBlock Text="MODEL  CREATOR" FontFamily="Consolas" FontSize="14"
+                           Foreground="#7DD3FC" HorizontalAlignment="Center"
+                           Margin="0,2,0,0" FontWeight="SemiBold"/>
+
+                <TextBlock Text="Initializing system..." FontFamily="Consolas" FontSize="11"
+                           Foreground="#475569" HorizontalAlignment="Center" Margin="0,18,0,12"/>
+            </StackPanel>
+
+            <!-- Progress bar -->
+            <StackPanel VerticalAlignment="Bottom" Margin="30,0,30,28">
+                <ProgressBar x:Name="ProgressBar" Height="6" Minimum="0" Maximum="100" Value="0">
+                    <ProgressBar.Style>
+                        <Style TargetType="ProgressBar">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ProgressBar">
+                                        <Grid>
+                                            <Border Background="#0D1B2E" CornerRadius="3"
+                                                    BorderBrush="#1E3A5F" BorderThickness="1"/>
+                                            <Border x:Name="PART_Track" CornerRadius="3">
+                                                <Border x:Name="PART_Indicator" CornerRadius="3"
+                                                        HorizontalAlignment="Left">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                            <GradientStop Color="#0284C7" Offset="0"/>
+                                                            <GradientStop Color="#22D3EE" Offset="0.7"/>
+                                                            <GradientStop Color="#E0F2FE" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                    <Border.Effect>
+                                                        <DropShadowEffect Color="#22D3EE" BlurRadius="6"
+                                                                          ShadowDepth="0" Opacity="0.9"/>
+                                                    </Border.Effect>
+                                                </Border>
+                                            </Border>
+                                        </Grid>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ProgressBar.Style>
+                </ProgressBar>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

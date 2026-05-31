@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cd \"d:\\\\Desktop\\\\Ollama\\\\CreateOllama\\\\CreateOllama\"; dotnet build OllamaModelCreator.csproj -c Debug 2>&1 | Where-Object { $_ -match \"error CS|Build succeeded|FAILED\" })",
+      "Bash(dotnet package *)",
+      "PowerShell(Get-ChildItem \"$env:USERPROFILE\\\\.nuget\\\\packages\\\\porta.pty\\\\1.0.7\" -Recurse | Select-Object FullName)",
+      "PowerShell(ls \"$env:USERPROFILE\\\\.nuget\\\\packages\\\\porta.pty\\\\\")",
+      "PowerShell(ls \"$env:USERPROFILE\\\\.nuget\\\\packages\\\\porta.pty\\\\1.0.7\" -Recurse | Select-Object FullName, Length)",
+      "PowerShell(Get-ChildItem -Path \"$env:USERPROFILE\\\\.nuget\\\\packages\\\\porta.pty\\\\1.0.7\" -Recurse -Force | ForEach-Object { $_.FullName })"
+    ]
+  }
+}
